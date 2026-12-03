@@ -1,7 +1,7 @@
 // Single source of truth for personal facts. Source: dossier (27 Nov 2026) + user decisions.
 
-// shortcut: falls back to localhost until a production domain exists; set SITE_URL at deploy time.
-export const siteUrl = process.env.SITE_URL ?? "http://localhost:3000";
+// Production origin, used for canonical URLs, Open Graph, sitemap and robots. SITE_URL overrides it.
+export const siteUrl = process.env.SITE_URL ?? "https://cosminie.eu";
 
 export const profile = {
   name: "Cosmin-Ionel Enachescu",

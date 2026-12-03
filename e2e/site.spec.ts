@@ -111,6 +111,7 @@ test("SEO metadata, sitemap and robots", async ({ page, request }) => {
   await expect(page).toHaveTitle(/Cosmin-Ionel Enachescu/);
   await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /University of Oslo/);
   await expect(page.locator('meta[property="og:image"]')).toHaveCount(1);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /^https:\/\/cosminie\.eu\/?$/);
   await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(1);
   expect((await request.get("/sitemap.xml")).status()).toBe(200);
   expect((await request.get("/robots.txt")).status()).toBe(200);
